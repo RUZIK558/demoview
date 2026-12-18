@@ -1,0 +1,20 @@
+{
+  "name": "demoview",
+  "productName": "DemoView",
+  "version": "1.0.0",
+  "description": "DemoView — просмотр и разбор демо-записей Counter-Strike 2: радар 2D, таймлайн раундов, события, траектории гранат, статистика игроков и запуск демо в CS2",
+  "main": "src/main.js",
+  "author": "MultiTool",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke-test",
+    "icon": "node scripts/make-icon.js"
+  },
+  "dependencies": {
+    "@laihoe/demoparser2": "0.42.3"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1"
+  }
+}
