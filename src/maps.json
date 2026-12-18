@@ -1,0 +1,229 @@
+{
+ "ar_baggage": {
+  "name": "Baggage",
+  "pos_x": -1316,
+  "pos_y": 1288,
+  "scale": 2.539062,
+  "radars": {
+   "default": "ar_baggage_radar.png",
+   "lower": "ar_baggage_lower_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 10000,
+    "AltitudeMin": -5
+   },
+   "lower": {
+    "AltitudeMax": -5,
+    "AltitudeMin": -10000
+   }
+  }
+ },
+ "ar_shoots": {
+  "name": "Shoots (Day)",
+  "pos_x": -1368,
+  "pos_y": 1952,
+  "scale": 2.6875,
+  "radars": {
+   "default": "ar_shoots_radar.png"
+  }
+ },
+ "cs_italy": {
+  "name": "Italy",
+  "pos_x": -2647,
+  "pos_y": 2592,
+  "scale": 4.6,
+  "radars": {
+   "default": "cs_italy_radar.png"
+  }
+ },
+ "cs_office": {
+  "name": "Office",
+  "pos_x": -1838,
+  "pos_y": 1858,
+  "scale": 4.1,
+  "radars": {
+   "default": "cs_office_radar.png"
+  }
+ },
+ "de_ancient_night": {
+  "name": "Ancient",
+  "pos_x": -2953,
+  "pos_y": 2164,
+  "scale": 5,
+  "radars": {
+   "default": "de_ancient_night_radar.png"
+  }
+ },
+ "de_ancient": {
+  "name": "Ancient",
+  "pos_x": -2953,
+  "pos_y": 2164,
+  "scale": 5,
+  "radars": {
+   "default": "de_ancient_radar.png"
+  }
+ },
+ "de_anubis": {
+  "name": "Anubis",
+  "pos_x": -2796,
+  "pos_y": 3328,
+  "scale": 5.22,
+  "radars": {
+   "default": "de_anubis_radar.png"
+  }
+ },
+ "de_cache": {
+  "name": "Cache",
+  "pos_x": -2000,
+  "pos_y": 3250,
+  "scale": 5.5,
+  "radars": {
+   "default": "de_cache_radar.png"
+  }
+ },
+ "de_cbble": {
+  "name": "Cobblestone",
+  "pos_x": -3615,
+  "pos_y": 2712,
+  "scale": 4.724792,
+  "radars": {
+   "default": "de_cbble_radar.png"
+  }
+ },
+ "de_dust2": {
+  "name": "Dust II",
+  "pos_x": -2476,
+  "pos_y": 3239,
+  "scale": 4.4,
+  "radars": {
+   "default": "de_dust2_radar.png"
+  }
+ },
+ "de_dust": {
+  "name": "Dust",
+  "pos_x": -2850,
+  "pos_y": 4073,
+  "scale": 6,
+  "radars": {
+   "default": "de_dust_radar.png"
+  }
+ },
+ "de_eldorado": {
+  "name": "El Dorado",
+  "pos_x": -3548.6814,
+  "pos_y": 2571.1816,
+  "scale": 2.0656068,
+  "radars": {
+   "default": "de_eldorado_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 16384,
+    "AltitudeMin": -16384
+   }
+  }
+ },
+ "de_inferno": {
+  "name": "Inferno",
+  "pos_x": -2087,
+  "pos_y": 3870,
+  "scale": 4.9,
+  "radars": {
+   "default": "de_inferno_radar.png"
+  }
+ },
+ "de_mirage": {
+  "name": "Mirage",
+  "pos_x": -3230,
+  "pos_y": 1713,
+  "scale": 5,
+  "radars": {
+   "default": "de_mirage_radar.png"
+  }
+ },
+ "de_nuke": {
+  "name": "Nuke",
+  "pos_x": -3453,
+  "pos_y": 2887,
+  "scale": 7,
+  "radars": {
+   "default": "de_nuke_radar.png",
+   "lower": "de_nuke_lower_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 10000,
+    "AltitudeMin": -495
+   },
+   "lower": {
+    "AltitudeMax": -495,
+    "AltitudeMin": -10000
+   }
+  }
+ },
+ "de_overpass": {
+  "name": "Overpass",
+  "pos_x": -4831,
+  "pos_y": 1781,
+  "scale": 5.2,
+  "radars": {
+   "default": "de_overpass_radar.png"
+  }
+ },
+ "de_poseidon": {
+  "name": "Poseidon",
+  "pos_x": -1046.3943,
+  "pos_y": 1166.3942,
+  "scale": 3.0124886,
+  "radars": {
+   "default": "de_poseidon_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 16384,
+    "AltitudeMin": -16384
+   }
+  }
+ },
+ "de_train": {
+  "name": "Train",
+  "pos_x": -2308,
+  "pos_y": 2078,
+  "scale": 4.082077,
+  "radars": {
+   "default": "de_train_radar.png",
+   "lower": "de_train_lower_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 20000,
+    "AltitudeMin": -50
+   },
+   "lower": {
+    "AltitudeMax": -50,
+    "AltitudeMin": -5000
+   }
+  }
+ },
+ "de_vertigo": {
+  "name": "Vertigo",
+  "pos_x": -3168,
+  "pos_y": 1762,
+  "scale": 4,
+  "radars": {
+   "default": "de_vertigo_radar.png",
+   "lower": "de_vertigo_lower_radar.png"
+  },
+  "verticalsections": {
+   "default": {
+    "AltitudeMax": 20000,
+    "AltitudeMin": 11700
+   },
+   "lower": {
+    "AltitudeMax": 11700,
+    "AltitudeMin": -10000
+   }
+  }
+ }
+}
