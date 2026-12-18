@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>DemoView</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ WELCOME ============ -->
+  <section id="welcome" class="screen welcome">
+    <div class="welcome-bg"></div>
+    <div class="welcome-inner">
+      <div class="hero">
+        <div class="hero-logo">
+          <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5aa7ff"/><stop offset="1" stop-color="#35d0ba"/>
+              </linearGradient>
+              <radialGradient id="lgB" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#5aa7ff" stop-opacity=".35"/><stop offset="1" stop-color="#5aa7ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="#0e1521" stroke="#1e2c40" stroke-width="2"/>
+            <circle cx="60" cy="60" r="42" fill="url(#lgB)"/>
+            <circle cx="60" cy="60" r="40" fill="none" stroke="#24364e" stroke-width="2"/>
+            <circle cx="60" cy="60" r="27" fill="none" stroke="#24364e" stroke-width="2"/>
+            <circle cx="60" cy="60" r="14" fill="none" stroke="#2d4563" stroke-width="2"/>
+            <path d="M60 60 L60 20 A40 40 0 0 1 94 40 Z" fill="url(#lgA)" opacity=".55"/>
+            <path d="M60 60 L94 40" stroke="#5aa7ff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="84" cy="44" r="5.5" fill="#ffb02e" stroke="#0e1521" stroke-width="2"/>
+            <circle cx="42" cy="76" r="5" fill="#5aa7ff" stroke="#0e1521" stroke-width="2"/>
+            <circle cx="60" cy="60" r="3.5" fill="#eaf3ff"/>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <h1>DemoView <span>CS2</span></h1>
+          <p class="hero-sub">Просмотр и разбор демо-записей Counter-Strike&nbsp;2: радар, таймлайн раундов, события, траектории гранат и статистика игроков.</p>
+        </div>
+      </div>
+
+      <div class="welcome-actions">
+        <button id="btnOpenWelcome" class="btn primary big">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Открыть .dem
+        </button>
+        <div class="welcome-hint">Файл также можно перетащить в окно или открыть двойным щелчком</div>
+      </div>
+
+      <div class="dropzone" id="dropZone">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 16V4m0 0 4 4m-4-4L8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Перетащите сюда файл <b>.dem</b></span>
+      </div>
+
+      <div class="welcome-cols">
+        <div class="welcome-card recents-card">
+          <div class="card-title">Недавние демо</div>
+          <div id="recentsList" class="recents-list"></div>
+        </div>
+        <div class="welcome-card features-card">
+          <div class="card-title">Что внутри</div>
+          <ul class="feature-list">
+            <li><span class="f-ico ct"></span><div><b>Радар 2D</b><span>Позиции, сторона взгляда, здоровье и оружие всех игроков</span></div></li>
+            <li><span class="f-ico t"></span><div><b>Таймлайн матча</b><span>Раунды, убийства, закладки бомбы и перемотка по событиям</span></div></li>
+            <li><span class="f-ico teal"></span><div><b>Траектории гранат</b><span>Дым, флешки, коктейли, HE и ложные гранаты на карте</span></div></li>
+            <li><span class="f-ico violet"></span><div><b>Статистика и закладки</b><span>K/D/A, ADR, HS% и личные заметки к моментам</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="welcome-foot">Все файлы обрабатываются локально на вашем ПК. Приложение не связано с Valve и Steam.</div>
+    </div>
+  </section>
+
+  <!-- ============ PARSING OVERLAY ============ -->
+  <div id="parsing" class="overlay hidden">
+    <div class="parse-card">
+      <div class="parse-spinner"><div></div></div>
+      <div class="parse-title">Разбираю демо-запись</div>
+      <div class="parse-name" id="parseName"></div>
+      <div class="parse-bar"><div id="parseBar"></div></div>
+      <div class="parse-meta"><span id="parseLabel">Чтение файла…</span><span class="parse-right"><span class="parse-elapsed" id="parseElapsed"></span><span id="parsePct">0%</span></span></div>
+      <div class="parse-hint">Файл обрабатывается в отдельном процессе — окно не зависнет. Большая демка (250+ МБ) разбирается 3–6 секунд.</div>
+      <div class="parse-stages" id="parseStages">
+        <div data-stage="header">Заголовок</div>
+        <div data-stage="info">Игроки</div>
+        <div data-stage="events">События матча</div>
+        <div data-stage="ticks">Тики и позиции</div>
+        <div data-stage="build">Раунды и статистика</div>
+      </div>
+      <button id="btnCancelParse" class="btn ghost">Отмена</button>
+    </div>
+  </div>
+
+  <!-- ============ WORKSPACE ============ -->
+  <section id="workspace" class="screen workspace hidden">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 120 120" width="28" height="28" aria-hidden="true">
+          <rect x="4" y="4" width="112" height="112" rx="28" fill="#0e1521" stroke="#1e2c40" stroke-width="4"/>
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#24364e" stroke-width="6"/>
+          <circle cx="60" cy="60" r="24" fill="none" stroke="#24364e" stroke-width="6"/>
+          <path d="M60 60 L60 22 A38 38 0 0 1 93 41 Z" fill="#5aa7ff" opacity=".6"/>
+          <path d="M60 60 L93 41" stroke="#5aa7ff" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="84" cy="44" r="8" fill="#ffb02e"/>
+          <circle cx="60" cy="60" r="6" fill="#eaf3ff"/>
+        </svg>
+        <span class="brand-name">DemoView <em>CS2</em></span>
+      </div>
+
+      <div class="match-info">
+        <div class="chip map-chip" id="chipMap" title="Карта">—</div>
+        <div class="score-box" title="Счёт по сторонам">
+          <span class="side-tag ct">CT</span>
+          <span class="score-num" id="scoreCT">0</span>
+          <span class="score-sep">:</span>
+          <span class="score-num" id="scoreT">0</span>
+          <span class="side-tag t">T</span>
+        </div>
+        <div class="chip round-chip" id="roundChip">Раунд —</div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnWatchCS2" class="btn cs2" title="Открыть это демо в установленной Counter-Strike 2 (в игре Shift+F2 — пульт демо)">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.2v7.6l6-3.8-6-3.8z" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="btnWatchCS2Text">Смотреть в CS2</span>
+        </button>
+        <button id="btnGrenades" class="btn ghost toggle active" title="Показывать траектории и эффекты гранат (G)">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 4h4M12 4v3M17 8l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Гранаты
+        </button>
+        <button id="btnOpenTop" class="btn ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Открыть
+        </button>
+        <div class="menu-wrap">
+          <button id="btnRecents" class="btn ghost">Недавние
+            <svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="recentsMenu" class="menu hidden"></div>
+        </div>
+        <button id="btnHelp" class="btn ghost icon-only" title="Горячие клавиши">
+          <svg viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="radar-panel">
+        <div class="radar-wrap" id="radarWrap">
+          <canvas id="radar"></canvas>
+          <div class="radar-hud tl">
+            <div class="hud-round" id="hudRound">Раунд</div>
+            <div class="hud-clock-row"><span class="hud-clock" id="hudClock">0:00</span><span class="hud-phase" id="hudPhase"></span></div>
+          </div>
+          <button id="btnFollowClear" class="btn ghost mini hidden">Обзор карты</button>
+          <div class="follow-card hidden" id="followCard"></div>
+          <div class="radar-legend">
+            <span><i class="dot ct"></i>Спецназ</span>
+            <span><i class="dot t"></i>Террористы</span>
+            <span><i class="dot dead"></i>Мёртв</span>
+          </div>
+          <div class="gren-badge hidden" id="grenBadge"><span class="spin"></span>Траектории гранат…</div>
+          <div class="radar-tip hidden" id="radarTip"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <nav class="tabs" id="tabs">
+          <button class="tab active" data-tab="events">События</button>
+          <button class="tab" data-tab="players">Игроки</button>
+          <button class="tab" data-tab="rounds">Раунды</button>
+          <button class="tab" data-tab="notes">Заметки</button>
+        </nav>
+
+        <div class="tab-body" id="tabEvents">
+          <div class="tab-toolbar">
+            <div class="feed-title" id="feedRoundTitle">Раунд</div>
+            <label class="switch"><input type="checkbox" id="feedAll"><span></span>Весь матч</label>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tabPlayers">
+          <div class="scoreboard-hint" id="scoreboardHint">Нажмите на игрока, чтобы следить за ним на радаре</div>
+          <div id="teamsWrap"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tabRounds">
+          <div class="scoreboard-hint">Клик по раунду — переход к началу активной фазы</div>
+          <div id="roundsList" class="rounds-list"></div>
+        </div>
+
+        <div class="tab-body hidden" id="tabNotes">
+          <div class="note-form">
+            <input id="noteInput" type="text" maxlength="240" placeholder="Заметка к текущему моменту…" autocomplete="off">
+            <button id="btnAddNote" class="btn primary small">Добавить</button>
+          </div>
+          <div class="scoreboard-hint">Закладка сохраняется для текущего тика. Хранится локально.</div>
+          <div id="notesList" class="notes-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="transport">
+      <div class="timeline" id="timeline">
+        <div class="tl-track" id="tlTrack">
+          <div class="tl-segs" id="tlSegs"></div>
+          <div class="tl-marks" id="tlMarks"></div>
+          <div class="tl-fill" id="tlFill"></div>
+          <div class="tl-handle" id="tlHandle"></div>
+        </div>
+      </div>
+      <div class="transport-row">
+        <div class="tp-left">
+          <button class="tp-btn" id="btnPrevRound" title="Предыдущий раунд (R)">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 5v14M19 5l-9 7 9 7V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tp-btn" id="btnPrevEvent" title="Предыдущее событие (E)">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-8 6 8 6V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tp-btn play" id="btnPlay" title="Воспроизведение / пауза (Пробел)">
+            <svg id="icoPlay" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
+            <svg id="icoPause" class="hidden" viewBox="0 0 24 24" width="22" height="22"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+          </button>
+          <button class="tp-btn" id="btnNextEvent" title="Следующее событие (E)">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l8 6-8 6V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="tp-btn" id="btnNextRound" title="Следующий раунд (R)">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 5v14M5 5l9 7-9 7V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="tp-center">
+          <span class="tp-label">Скорость</span>
+          <div class="speed-group" id="speedGroup">
+            <button data-speed="0.25">0.25×</button>
+            <button data-speed="0.5">0.5×</button>
+            <button data-speed="1" class="active">1×</button>
+            <button data-speed="2">2×</button>
+            <button data-speed="4">4×</button>
+            <button data-speed="8">8×</button>
+          </div>
+        </div>
+        <div class="tp-right">
+          <span class="tp-round" id="roundNowLabel"></span>
+          <span class="tp-time"><b id="timeNow">0:00</b> / <span id="timeTotal">0:00</span></span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-overlay-inner">
+      <svg viewBox="0 0 24 24" width="42" height="42"><path d="M12 16V4m0 0 4 4m-4-4L8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div>Отпустите файл <b>.dem</b>, чтобы открыть его в DemoView</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="cs2Modal" class="modal hidden">
+    <div class="modal-card cs2-card">
+      <div class="modal-head">
+        <div class="modal-title">Открыть демо в Counter-Strike 2</div>
+        <button id="btnCloseCs2" class="btn ghost icon-only">×</button>
+      </div>
+      <div class="cs2-msg" id="cs2Msg"></div>
+      <div class="cs2-step" id="cs2StepCmd">
+        <div class="cs2-label">1. Введите в консоли игры (клавиша <kbd>~</kbd>) и нажмите Enter:</div>
+        <div class="cs2-cmdrow">
+          <code id="cs2Cmd">playdemo demo</code>
+          <button id="btnCopyCs2Cmd" class="btn small ghost">Копировать</button>
+        </div>
+      </div>
+      <div class="cs2-step" id="cs2StepPath">
+        <div class="cs2-label">2. Файл демо в папке игры:</div>
+        <div class="cs2-path" id="cs2Path"></div>
+      </div>
+      <div class="cs2-note">Пульт управления воспроизведением в игре — <kbd>Shift</kbd>+<kbd>F2</kbd> (или команда <code>demoui</code>). Если в игре перепутаны команды или пропали модели — перемотайте на предыдущий раунд.</div>
+      <div class="cs2-actions">
+        <button id="btnShowCs2File" class="btn ghost small">Показать файл в папке</button>
+        <button id="btnCs2Ok" class="btn primary small">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">Горячие клавиши</div>
+        <button id="btnCloseHelp" class="btn ghost icon-only">×</button>
+      </div>
+      <div class="keys-grid">
+        <div><kbd>Пробел</kbd><span>Воспроизведение / пауза</span></div>
+        <div><kbd>←</kbd><kbd>→</kbd><span>Назад / вперёд на 1 секунду (с Shift — 5 секунд)</span></div>
+        <div><kbd>↑</kbd><kbd>↓</kbd><span>Скорость воспроизведения</span></div>
+        <div><kbd>E</kbd><span>Следующее / предыдущее событие (с Shift — назад)</span></div>
+        <div><kbd>R</kbd><span>Следующий / предыдущий раунд (с Shift — назад)</span></div>
+        <div><kbd>G</kbd><span>Показать / скрыть гранаты</span></div>
+        <div><kbd>Esc</kbd><span>Выйти из режима слежения / закрыть окно</span></div>
+        <div><kbd>Клик по игроку</kbd><span>Следить за игроком на радаре</span></div>
+      </div>
+      <div class="modal-foot">Демо-файлы обрабатываются локально. DemoView не связан с Valve и Steam.</div>
+    </div>
+  </div>
+
+</div>
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
